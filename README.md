@@ -6,6 +6,11 @@ Tu agenda de rutinas y cosas no urgentes: skincare, limpieza, plantas… Cada d�
 - **Tareas**: tus tareas y categorías (con su color e icono). El botón **+** añade una tarea.
 - **Pendientes**: lista de cosas sin fecha que siempre pospones ("ordenar el armario"). Se apuntan en un segundo, se pueden etiquetar por esfuerzo (⚡ rápida, ⏱️ un rato, 💪 grande) y el botón **🎲 Elige una por mí** te propone una al azar. Al hacerla eliges la fecha. En **Hoy** aparece una sugerencia diaria de esta lista.
 - **Métricas**: % de cumplimiento, rachas, mapa de constancia, evolución por semanas, por categoría, por día de la semana, lo que necesita atención, la frecuencia real de cada tarea y, de los pendientes, cuántos haces, cuánto tardas de media y si la lista crece o mengua.
+- **Reto**: hábitos en pareja. Cada persona tiene los suyos y se comparan por porcentaje.
+  - *Hoy*: anillos, vaso de agua, marcador entre los dos y entrenos.
+  - *Duelo*: puntos de la semana (máximo 100), apuesta, coronas y medallas.
+  - *Métricas*: evolución, constancia, ranking de hábitos y récords.
+  - *Cuerpo*: peso con tendencia, medidas y objetivo. Cada persona elige qué ve la otra: nada, solo el % de cambio o el número. El objetivo es siempre privado.
 
 Marcar una tarea como hecha es **opcional**: lo que toca cada día no depende de eso. Solo sirve para alimentar las métricas.
 
@@ -21,6 +26,7 @@ Todo es **gratis**: el alojamiento es GitHub Pages y la base de datos es Supabas
 2. Pulsa **New project**. Ponle un nombre (por ejemplo `al-dia`), una contraseña para la base de datos (guárdala, aunque no la vas a necesitar en la app) y elige la región **Europe**.
 3. Cuando el proyecto esté listo, ve a **SQL Editor** (menú de la izquierda) → **New query**.
 4. Abre el archivo [`supabase/schema.sql`](supabase/schema.sql), copia todo el contenido, pégalo y pulsa **Run**. Tiene que salir "Success".
+   Después haz lo mismo, en otra consulta nueva, con [`supabase/reto.sql`](supabase/reto.sql) (pestaña Reto).
 5. Ve a **Project Settings → API** y copia dos cosas:
    - **Project URL** (algo como `https://abcdxyz.supabase.co`)
    - la clave **anon public**
@@ -58,13 +64,18 @@ Se abre a pantalla completa, como una app normal. En el ordenador entras con la 
 
 ## Probarla en el ordenador
 
-Sin rellenar `js/config.js`, la app arranca en **modo demo**, con datos de ejemplo guardados solo en el navegador. Para abrirla en local:
+Añadiendo `?demo` al final de la dirección, la app se abre en **modo demo**, con datos de ejemplo guardados solo en el navegador y sin tocar los reales. Para abrirla en local:
 
 ```bash
 python -m http.server 5173
 ```
 
-y abre <http://localhost:5173>.
+y abre <http://localhost:5173/?demo>.
+
+## Vincular a la pareja en la pestaña Reto
+
+1. Una persona entra en **Reto**, pone su nombre y pulsa en **Invita a tu pareja** para ver su código.
+2. La otra entra en **Reto** con su propia cuenta, pone su nombre, abre los ajustes (arriba a la derecha) y escribe el código.
 
 ## Copias de seguridad
 

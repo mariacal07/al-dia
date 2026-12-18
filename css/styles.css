@@ -206,7 +206,7 @@ h1, h2, h3, p { margin: 0; }
 .tabbar {
   position: fixed; left: 50%; transform: translateX(-50%);
   bottom: calc(env(safe-area-inset-bottom) + 12px);
-  display: flex; gap: 4px; padding: 6px; border-radius: 24px; z-index: 10;
+  display: flex; gap: 2px; padding: 6px; border-radius: 24px; z-index: 10; width: min(400px, 100vw - 20px);
   background: color-mix(in srgb, var(--card) 82%, transparent);
   backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
   box-shadow: 0 10px 30px -8px rgba(25, 20, 45, .25), 0 0 0 1px var(--line);
@@ -214,7 +214,7 @@ h1, h2, h3, p { margin: 0; }
 .tabbar[hidden] { display: none; }
 .tabbar button {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  width: 76px; padding: 8px 0 6px; border-radius: 18px; color: var(--muted);
+  flex: 1 1 0; min-width: 0; padding: 8px 0 6px; border-radius: 18px; color: var(--muted);
   font-size: 11px; font-weight: 700; transition: background .2s, color .2s;
 }
 .tabbar svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

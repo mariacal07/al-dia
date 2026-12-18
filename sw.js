@@ -1,9 +1,10 @@
 // Service worker: permite instalar la app y abrirla aunque falle la conexión.
 // Estrategia "primero red": siempre intenta la versión más nueva y, si no hay red, usa la guardada.
-const CACHE = 'aldia-v1';
+const CACHE = 'aldia-v2';
 const SHELL = [
-  './', 'index.html', 'css/styles.css', 'manifest.webmanifest',
+  './', 'index.html', 'css/styles.css', 'css/reto.css', 'manifest.webmanifest',
   'js/app.js', 'js/db.js', 'js/schedule.js', 'js/metrics.js', 'js/config.js',
+  'js/reto.js', 'js/reto-calc.js', 'js/reto-db.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
 ];
 const CACHEABLE_HOSTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];

@@ -2,6 +2,7 @@ import { CONFIG } from './config.js';
 import { createDB, DEFAULT_CATEGORIES } from './db.js';
 import * as S from './schedule.js';
 import { computeMetrics, backlogMetrics, WINDOW } from './metrics.js';
+import * as Reto from './reto.js';
 
 const COLORS = ['#ec4899', '#f43f5e', '#f97316', '#f59e0b', '#84cc16', '#22c55e', '#14b8a6', '#0ea5e9', '#3b82f6', '#6366f1', '#8b5cf6', '#64748b'];
 const EMOJIS = ['✨', '🧴', '🧼', '💅', '🧹', '🏠', '🛏️', '🧺', '🍳', '🛒', '💊', '💪', '🧘', '🦷', '🌿', '🪴', '🐶', '🐱', '🚗', '📚', '💰', '👗', '🎯', '❤️'];
@@ -48,6 +49,7 @@ async function start() {
   }
   tabbar.hidden = false;
   render();
+  Reto.init({ db, app, $, esc, openSheet, closeSheet, toast, demoBanner, isActive: () => state.view === 'reto' && !tabbar.hidden });
 }
 
 async function loadAll() {
@@ -122,6 +124,7 @@ function render() {
   if (state.view === 'hoy') renderHoy();
   else if (state.view === 'tareas') renderTareas();
   else if (state.view === 'pendientes') renderPendientes();
+  else if (state.view === 'reto') Reto.render();
   else renderMetricas();
   tabbar.querySelectorAll('[data-view]').forEach((b) => b.classList.toggle('active', b.dataset.view === state.view));
 }
@@ -813,6 +816,7 @@ function exportData() {
     categories: state.categories,
     tasks: state.tasks,
     backlog: state.backlog,
+    reto: Reto.exportOwn(),
     completions: [...state.done].map((k) => { const [task_id, date] = k.split('|'); return { task_id, date }; }),
   };
   const a = document.createElement('a');
@@ -843,8 +847,8 @@ app.addEventListener('click', async (e) => {
   else if (act === 'b-done') doneSheet(state.backlog.find((x) => x.id === b.dataset.id));
   else if (act === 'b-edit') backlogSheet(state.backlog.find((x) => x.id === b.dataset.id));
   else if (act === 'export') exportData();
-  else if (act === 'reset-demo') { if (confirm('¿Volver a generar los datos de ejemplo?')) { await db.reset(); await loadAll(); render(); } }
-  else if (act === 'logout') { if (confirm('¿Cerrar sesión?')) { await db.signOut(); renderAuth('login'); } }
+  else if (act === 'reset-demo') { if (confirm('¿Volver a generar los datos de ejemplo?')) { await db.reset(); await loadAll(); Reto.reload(); render(); } }
+  else if (act === 'logout') { if (confirm('¿Cerrar sesión?')) { await db.signOut(); Reto.clear(); state.view = 'hoy'; renderAuth('login'); } }
 });
 
 tabbar.addEventListener('click', (e) => {
@@ -852,6 +856,7 @@ tabbar.addEventListener('click', (e) => {
   if (!b) return;
   if (state.view === b.dataset.view && b.dataset.view === 'hoy') state.date = S.today();
   state.view = b.dataset.view;
+  if (state.view === 'reto') Reto.enter();
   render();
   window.scrollTo(0, 0);
 });

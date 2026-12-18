@@ -1,5 +1,6 @@
 // Capa de datos: Supabase (real) o localStorage (modo demo)
 import { today, addDays, toISO, isDue } from './schedule.js';
+import { createRetoSupabase, createRetoLocal } from './reto-db.js';
 
 export const DEFAULT_CATEGORIES = [
   { name: 'Skincare', icon: '🧴', color: '#ec4899' },
@@ -9,6 +10,8 @@ export const DEFAULT_CATEGORIES = [
 ];
 
 export async function createDB(config) {
+  // Añadiendo ?demo a la dirección se abre con datos de ejemplo, sin tocar los reales
+  if (new URLSearchParams(location.search).has('demo')) return createLocalDB();
   if (config.SUPABASE_URL && config.SUPABASE_ANON_KEY) return createSupabaseDB(config);
   return createLocalDB();
 }
@@ -28,6 +31,7 @@ async function createSupabaseDB({ SUPABASE_URL, SUPABASE_ANON_KEY }) {
 
   return {
     demo: false,
+    reto: createRetoSupabase(sb, q),
     async getSession() { const { data } = await sb.auth.getSession(); return data.session; },
     async signIn(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; },
     async signUp(email, password) { const { data, error } = await sb.auth.signUp({ email, password }); if (error) throw error; return data.session; },
@@ -118,6 +122,7 @@ function seedDemo() {
 }
 
 function createLocalDB() {
+  const reto = createRetoLocal();
   let data = load() || seedDemo();
   if (!data.backlog) data.backlog = seedDemo().backlog; // demos guardadas antes de existir "Pendientes"
   persist(data);
@@ -131,9 +136,10 @@ function createLocalDB() {
 
   return {
     demo: true,
+    reto,
     async getSession() { return { demo: true }; },
     async signOut() {},
-    async reset() { data = seedDemo(); commit(); },
+    async reset() { data = seedDemo(); commit(); await reto.reset(); },
 
     async listCategories() { return data.categories.map((c) => ({ ...c })).sort((a, b) => a.position - b.position); },
     async saveCategory(c) { const r = upsert(data.categories, c); commit(); return r; },
